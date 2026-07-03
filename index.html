@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <titleEstética Automotiva</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Configurações Gerais */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Montserrat", sans-serif;
+            background: linear-gradient(135deg, #06101e, #0f233c, #1a365d);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Cabeçalho */
+        header {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-family: "Syncopate", sans-serif;
+            font-weight: 700;
+            font-size: 3rem;
+            letter-spacing: 6px;
+            color: #00f2fe;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+            margin: 0;
+            text-transform: uppercase;
+        }
+        
+        header p {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            color: #a0aec0;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* Menu de Abas */
+        .nav-tabs {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a0aec0;
+            padding: 12px 30px;
+            font-size: 0.95rem;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            color: #ffffff;
+            background: rgba(0, 242, 254, 0.1);
+            border-color: #00f2fe;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, #00f2fe, #4facfe);
+            color: #06101e;
+            border: none;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Container do Conteúdo */
+        .container {
+            max-width: 950px;
+            width: 90%;
+            margin: 0 auto 60px auto;
+        }
+
+        /* Sistema de ocultar/mostrar abas */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Cards/Quadros */
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 6px solid #00f2fe;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-family: "Syncopate", sans-serif;
+            font-size: 1.4rem;
+            color: #00f2fe;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #cbd5e0;
+        }
+
+        /* Galeria de Fotos */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.04);
+            border-color: #00f2fe;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Grid de Produtos Vonixx */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .product-item {
+            background: rgba(15, 35, 60, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .product-item:hover {
+            border-color: #00f2fe;
+            background: rgba(0, 242, 254, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Espaço para a foto do produto no Grid Principal */
+        .product-thumb {
+            width:140px;
+            height:140px;
+            filter:drop-shadow(0 0 10px rgba(0,242,254,.25));
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 5px;
+        }
+
+        .product-item:hover .product-thumb{transform:scale(1.08) rotate(-2deg);filter:drop-shadow(0 0 20px rgba(0,242,254,.7));}
+
+        .product-item h4 {
+            margin: 0 0 5px 0;
+            color: #00f2fe;
+            font-size: 1.1rem;
+        }
+
+        .product-item .category {
+            font-size: 0.75rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Elemento escondido no grid, cujos dados vão para o modal */
+        .product-desc {
+            display: none;
+        }
+
+        /* Sistema de Janela Flutuante (Modal) no meio da tela */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 10, 20, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-container {
+            background: #0f233c;
+            border: 2px solid #00f2fe;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: #a0aec0;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #00f2fe;
+        }
+
+        .modal-category {
+            font-size: 0.8rem;
+            color: #4facfe;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .modal-title {
+            font-family: "Syncopate", sans-serif;
+            color: #00f2fe;
+            font-size: 1.5rem;
+            margin: 0 0 20px 0;
+        }
+
+        /* Espaço para a foto grande dentro do Modal */
+        .modal-img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-text {
+            color: #cbd5e0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Formulário */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 1rem;
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 14px;
+            background: #0f233c;
+            border: 1px solid #233554;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: "Montserrat", sans-serif;
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            border-color: #00f2fe;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+        /* Botões do Formulário */
+        .btn-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .btn-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-btn {
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-family: "Montserrat", sans-serif;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #00f2fe, #4facfe);
+            color: #06101e;
+        }
+
+        .btn-primary:hover {
+    box-shadow: 0 5px 20px rgba(0, 242, 254, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid #a0aec0;
+    color: #a0aec0;
+}
+
+.btn-secondary:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* 🔵 BOTÃO WHATSAPP (COLOQUE ASSIM) */
+.whatsapp-btn {
+    background: linear-gradient(90deg, #25D366, #00f2fe);
+    color: #06101e;
+    font-weight: 800;
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+    transition: 0.3s;
+}
+
+.whatsapp-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(37, 211, 102, 0.6);
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MOTTA ESTÉTICA</h1>
+        <p>Estética Automotiva de Alta Performance</p>
+    </header>
+
+    <div class="nav-tabs">
+        <button id="btn-inicio" class="tab-btn active" onclick="mudarAba('inicio-content', 'btn-inicio')">Início</button>
+        <button id="btn-produtos" class="tab-btn" onclick="mudarAba('produtos-content', 'btn-produtos')">Produtos</button>
+        <button id="btn-orcamento" class="tab-btn" onclick="mudarAba('orcamento-content', 'btn-orcamento')">Fazer Orçamento</button>
+    </div>
+
+    <div class="container">
+
+        <div id="inicio-content" class="tab-content active">
+            <section class="card">
+                <h2>Quem Somos</h2>
+                <p>Prazer, somos da estética automotiva Motta! Cuidamos do seu veículo com a máxima atenção e produtos de alta qualidade para garantir o brilho e a proteção que ele merece.</p>
+                
+                <div class="gallery">
+                    <img src="img/aba1/lavagem0.png">
+                    <img src="img/aba1/lavagem1.png">
+                    <img src="img/aba1/lavagem2.png">
+                </div>
+            </section>
+        </div>
+
+        <div id="produtos-content" class="tab-content">
+            <section class="card">
+                <h2>Produtos Vonixx Utilizados</h2>
+                <p>Utilizamos a linha profissional da Vonixx para entregar o melhor acabamento e proteção ao seu veículo. Clique em cada produto abaixo para ver detalhes:</p>
+                
+                <div class="products-grid">
+                    
+                    <div class="product-item" onclick="abrirModal(this)">
+                       <img class="product-thumb" src="img/produtos/v-floc.png" alt="V-Floc">
+                        <span class="category">Shampoo / Lavagem</span>
+                        <h4>V-Floc</h4>
+                        <div class="product-desc">Shampoo de alta performance com pH neutro. Limpa profundamente sem remover ceras ou selantes, e possui agentes condicionadores que dão brilho e ajudam no deslize da microfibra.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/blend-paste-wax.png" alt="Blend Paste Wax">
+                        <span class="category">Cera Premium</span>
+                        <h4>Blend Paste Wax</h4>
+                        <div class="product-desc">Cera que combina a famosa Carnaúba com a tecnologia do Sílica (SiO2). Cria uma camada de proteção ultra hidrofóbica (repele água) e promove um brilho profundo por meses.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/restaurax.png" alt="Restaurax">
+                        <span class="category">Plásticos</span>
+                        <h4>Restaurax</h4>
+                        <div class="product-desc">Renovador e restaurador de plásticos internos e externos. Devolve a cor original de para-choques, painéis e borrachas, além de proteger contra ressecamento causado pelos raios solares.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/shiny.png" alt="Shiny">
+                        <span class="category">Pneus</span>
+                        <h4>Shiny</h4>
+                        <div class="product-desc">Selante para pneus de alta durabilidade. Deixa os pneus com aquele brilho molhado e intenso de carro novo, resistindo à água da chuva e mantendo o efeito por semanas.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/sintra-pro.png" alt="Sintra Pro">
+                        <span class="category">Limpeza Interna</span>
+                        <h4>Sintra Pro</h4>
+                        <div class="product-desc">Limpador bactericida universal (APC). Remove sujeiras pesadas de bancos, painéis, carpetes e laterais de porta, eliminando germes e bactérias sem agredir o interior do carro.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/izer.png" alt="Izer">
+                        <span class="category">Remoção de Ferrugem</span>
+                        <h4>Izer</h4>
+                        <div class="product-desc">Descontaminante ferroso. É usado na limpeza de rodas e pintura para dissolver fuligem de freio e partículas de ferro grudadas, evitando a corrosão e preparando a superfície para a proteção.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/native-wax.png" alt="Native Wax">
+                        <span class="category">Cera Premium</span>
+                        <h4>Native Wax</h4>
+                        <div class="product-desc">Cera de carnaúba pura brasileira de altíssima pureza. Desenvolvida artesanalmente para entregar um brilho extremamente quente, profundo e nostálgico em pinturas escuras e cristalizadas.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/prizm.png" alt="Prizm">
+                        <span class="category">Vidros</span>
+                        <h4>Prizm</h4>
+                        <div class="product-desc">Restaurador de vidros de ação química potente. Remove com facilidade manchas d'água incrustadas (chuva ácida), marcas de palhetas e sujeiras severas que não saem em lavagens comuns.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/delet.png" alt="Delet">
+                        <span class="category">Pneus e Borrachas</span>
+                        <h4>Delet</h4>
+                        <div class="product-desc">Limpador de alta performance para pneus e borrachas. Remove aquela camada marrom, resíduos de pretinhos antigos e sujeiras pesadas, devolvendo o aspecto original de borracha limpa.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/v-plastic.png" alt="V-Plastic">
+                        <span class="category">Vitrificadores</span>
+                        <h4>V-Plastic</h4>
+                        <div class="product-desc">Vitrificador semipermanente para plásticos. Revestimento à base de quartzo que renova e protege plásticos por até 3 anos contra raios UV, degradação química e manchas de água.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/v-paint.png" alt="V-Paint">
+                        <span class="category">Vitrificadores</span>
+                        <h4>V-Paint</h4>
+                        <div class="product-desc">Vitrificador de pintura profissional. Cria um escudo cerâmico sobre a lataria que protege contra riscos superficiais, fezes de pássaros, raios solares e seiva de árvores por até 3 anos.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/alumax.png" alt="Alumax">
+                        <span class="category">Lavagem Técnica</span>
+                        <h4>Alumax</h4>
+                        <div class="product-desc">Desincrustante ácido concentrado. Ideal para a limpeza profunda de caixas de roda, chassis, motores e peças de alumínio, removendo oxidações e terra impregnada com facilidade.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/strike.png" alt="Strike">
+                        <span class="category">Limpeza Especial</span>
+                        <h4>Strike</h4>
+                        <div class="product-desc">Removedor de piche e cola. Solvente seguro que dissolve pontos de piche de asfalto na lataria, restos de adesivos, colas de insulfilm e ceras sem danificar o verniz original.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/v-light.png" alt="V-Light">
+                        <span class="category">Faróis e Lanternas</span>
+                        <h4>V-Light</h4>
+                        <div class="product-desc">Vitrificador para faróis de policarbonato. Recupera a transparência de faróis amarelados ou foscos e cria uma película protetora duradoura contra novos desgastes do sol.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/rejuvex-black.png" alt="Rejuvex Black">
+                        <span class="category">Plásticos</span>
+                        <h4>Rejuvex Black</h4>
+                        <div class="product-desc">Revitalizador para plásticos externos pretos. Formulado especialmente com pigmento escuro para mascarar e renovar plásticos severamente desbotados, deixando um acabamento uniforme.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/higicouro.png" alt="Higicouro">
+                        <span class="category">Bancos de Couro</span>
+                        <h4>Higicouro</h4>
+                        <div class="product-desc">Limpador seguro para superfícies de couro legítimo ou sintético. Remove impurezas sem ressecar o material, eliminando ácaros e fungos sem alterar a textura original.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/hidracouro.png" alt="Hidracouro">
+                        <span class="category">Bancos de Couro</span>
+                        <h4>Hidracouro</h4>
+                        <div class="product-desc">Hidratante de couro de alta absorção. Evita rachaduras, mantém a maciez do couro e devolve o aspecto fosco de carro zero, sem deixar a superfície escorregadia ou melada.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/v-bar.png" alt="V-Bar">
+                        <span class="category">Polimento / Descontaminação</span>
+                        <h4>V-Bar</h4>
+                        <div class="product-desc">Barra descontaminante (Clay Bar). Remove névoas de tinta, fuligens industriais e resíduos ásperos sobre a pintura antes do processo de polimento ou aplicação de ceras.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/verniz-motor.png" alt="Verniz de Motor">
+                        <span class="category">Proteção de Motor</span>
+                        <h4>Verniz de Motor</h4>
+                        <div class="product-desc">Verniz protetor para as partes metálicas e plásticas do cofre do motor. Resiste a altas temperaturas, previne a oxidação e deixa as mangueiras com um brilho refinado e seco.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/v-mol.png" alt="V-Mol">
+                        <span class="category">Shampoo / Lavagem</span>
+                        <h4>V-Mol</h4>
+                        <div class="product-desc">Lava-autos desincrustante com formulação biodegradável. Excelente para remover sujeiras argilosas, lama pesada e fuligens incrustadas, muito comum em veículos de trilha ou utilitários.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/spell.png" alt="Spell">
+                        <span class="category">Selantes rápidos</span>
+                        <h4>Spell</h4>
+                        <div class="product-desc">Selante hidrofóbico ativado sob toque d'água. Aplicado logo após a lavagem com o carro ainda molhado, promove repelência instantânea e proteção imediata por semanas.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/carnauba-plus.png" alt="Carnaúba Plus">
+                        <span class="category">Ceras líquidas</span>
+                        <h4>Carnaúba Plus</h4>
+                        <div class="product-desc">Cera limpadora e protetora líquida de fácil aplicação. Contém carnaúba pura e oferece excelente acabamento com remoção descomplicada, ideal para manutenção pós-lavagem diária.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/v80.png" alt="V80">
+                        <span class="category">Selantes</span>
+                        <h4>V80</h4>
+                        <div class="product-desc">Selante sintético de pintura. Desenvolvido com polímeros de alta tecnologia, promove alta proteção contra intempéries e garante um toque extremamente aveludado na lataria.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <<img class="product-thumb" src="img/produtos/hiz09.png" alt="Glaco / Hiz09">
+                        <span class="category">Limpeza de Vidros</span>
+                        <h4>Glaco / Hiz09</h4>
+                        <div class="product-desc">Limpador de vidros de alta eficiência. Remove manchas de gordura, marcas de dedos e poeira acumulada nos para-brisas sem deixar rastros ou embaçados na direção noturna.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/citrox.png" alt="Citrox">
+                        <span class="category">Desengraxantes</span>
+                        <h4>Citrox</h4>
+                        <div class="product-desc">Desengraxante natural à base de terpeno de laranja. Remove com segurança ceras antigas, óleos pesados da suspensão e sujeiras orgânicas sem agredir o ecossistema.</div>
+                    </div>
+
+                    <div class="product-item" onclick="abrirModal(this)">
+                        <img class="product-thumb" src="img/produtos/intense.png" alt="Intense">
+                        <span class="category">Plásticos Internos</span>
+                        <h4>Intense</h4>
+                        <div class="product-desc">Renovador de plásticos internos com acabamento fosco e seco ao toque. Protege painéis por até 6 meses contra raios UV mantendo o visual sóbrio de veículo original.</div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <div id="orcamento-content" class="tab-content">
+            <section class="card">
+                <h2>Solicitar Orçamento / Agendamento</h2>
+                <form onsubmit="event.preventDefault(); alert('Solicitação enviada com sucesso!');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">Seu Nome:</label>
+                            <input type="text" id="nome" placeholder="Digite seu nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp">Seu WhatsApp:</label>
+                            <input type="tel" id="whatsapp" placeholder="(00) 00000-0000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="veiculo">Tipo de Veículo:</label>
+                            <select id="veiculo">
+                                <option value="" disabled selected>Selecione o tipo</option>
+                                <option value="carro-hatch">Carro (Hatch / Sedan)</option>
+                                <option value="suv">Carro (SUV)</option>
+                                <option value="moto-baixa">Moto (Até 300cc)</option>
+                                <option value="moto-alta">Moto (Alta Cilindrada)</option>
+                                <option value="camioneta">Camioneta / Picape</option>
+                                <option value="van">Van / Utilitário</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="modelo">Modelo e Ano (Opcional):</label>
+                            <input type="text" id="modelo" placeholder="Ex: Civic 2021, Hilux 2023">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lavagem">Tipo de Lavagem ou Serviço Estético:</label>
+                        <select id="lavagem">
+                            <option value="" disabled selected>Selecione o serviço principal</option>
+                            <option value="normal">Lavagem Simples (Ducha + Pretinho)</option>
+                            <option value="completa">Lavagem Completa (Externa + Interna + Cera Líquida)</option>
+                            <option value="detalhada">Lavagem Detalhada (Chassi + Motor + Caixa de Rodas)</option>
+                            <option value="higienizacao">Higienização Interna Completa (Bancos, Portas e Teto)</option>
+                            <option value="polimento">Polimento Comercial / Técnico</option>
+                            <option value="vitrificacao">Vitrificação de Pintura (Proteção Premium contra riscos)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="obs">Detalhes do Veículo / Observações:</label>
+                        <textarea id="obs" placeholder="Ex: Banco de couro com manchas, motor muito sujo, pintura com pequenos arranhões..."></textarea>
+                    </div>
+
+                    <div class="btn-container">
+                        <button type="button" class="form-btn btn-secondary" onclick="alert('Orçamento simulado! Entraremos em contato para validar os valores.')">Simular Valor</button>
+                        <button type="button" class="form-btn btn-primary whatsapp-btn" onclick="enviarOrcamento()">
+    📲 Enviar Orçamento no WhatsApp
+</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+    </div>
+
+    <div id="product-modal" class="modal-overlay" onclick="fecharModalExterno(event)">
+        <div class="modal-container">
+            <button class="modal-close" onclick="fecharModal()">&times;</button>
+            <span id="modal-cat" class="modal-category">Categoria</span>
+            <h3 id="modal-title" class="modal-title">Nome do Produto</h3>
+            <img id="modal-img" class="modal-img" src="" alt="Foto do Produto">
+            <p id="modal-text" class="modal-text">Descrição completa do produto aqui.</p>
+        </div>
+    </div>
+
+    <script>
+        function mudarAba(conteudoId, botaoId) {
+            var abas = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < abas.length; i++) {
+                abas[i].classList.remove("active");
+            }
+
+            var botoes = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < botoes.length; i++) {
+                botoes[i].classList.remove("active");
+            }
+
+            document.getElementById(conteudoId).classList.add("active");
+            document.getElementById(botaoId).classList.add("active");
+        }
+
+        /* FUNÇÕES DO MODAL POP-UP */
+        function abrirModal(elemento) {
+            var categoria = elemento.querySelector('.category').innerText;
+            var nome = elemento.querySelector('h4').innerText;
+            var descricao = elemento.querySelector('.product-desc').innerText;
+            var imagemSrc = elemento.querySelector('.product-thumb').src;
+
+            document.getElementById('modal-cat').innerText = categoria;
+            document.getElementById('modal-title').innerText = nome;
+            document.getElementById('modal-text').innerText = descricao;
+            document.getElementById('modal-img').src = imagemSrc;
+
+            document.getElementById('product-modal').classList.add('active');
+        }
+
+        function fecharModal() {
+            document.getElementById('product-modal').classList.remove('active');
+        }
+
+        function fecharModalExterno(event) {
+            if (event.target.id === 'product-modal') {
+                fecharModal();
+            }
+        }
+    
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharModal();});
+function enviarOrcamento() {
+    var nome = document.getElementById("nome").value;
+    var whatsapp = document.getElementById("whatsapp").value;
+    var veiculo = document.getElementById("veiculo").value;
+    var modelo = document.getElementById("modelo").value;
+    var lavagem = document.getElementById("lavagem").value;
+    var obs = document.getElementById("obs").value;
+
+    var mensagem =
+`🚗✨ *ORÇAMENTO - MOTTA ESTÉTICA* ✨🚗
+
+👤 *Cliente:* ${nome}
+📱 *WhatsApp:* ${whatsapp}
+
+🚙 *Veículo:* ${veiculo}
+🚘 *Modelo:* ${modelo}
+🧼 *Serviço solicitado:* ${lavagem}
+
+📝 *Observações:*
+${obs ? obs : "Nenhuma observação"}
+
+━━━━━━━━━━━━━━
+👨‍🔧 *Responsável:* André Motta
+📍 Atendimento via WhatsApp
+
+💬 Em breve entraremos em contato!`;
+    var numero = "5545999385846";
+
+    var url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagem);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
